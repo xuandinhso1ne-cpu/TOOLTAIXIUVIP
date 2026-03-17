@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TOOL XĐ• MD5 TOOL AUTO • PRO VIP10.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--vip:#00ffb3;
+--vip2:#00cc88;
+--vipGlow:rgba(0,255,179,.7);
+--bgGlass:rgba(0,30,20,.85);
+
+--xiu:#ffd700;
+--tai:#ffffff;
+}
+
+*{
+box-sizing:border-box;
+font-family:'Nunito',sans-serif;
+}XĐ
+
+html,body{
+margin:0;
+width:100%;
+height:100%;
+background:#001a12;
+overflow:hidden;
+color:#fff;
+}
+
+#networkCanvas,
+#keyNetwork{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+pointer-events:none;
+}
+
+#networkCanvas{
+background:transparent;
+}
+
+#keyNetwork{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:1;
+pointer-events:none;
+}
+
+
+
+
+/* ===== LOGIN OVERLAY ===== */
+
+#authOverlay{
+background:transparent;
+z-index:200000;
+}
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:radial-gradient(circle at center,#001a12 0%,#000 90%);
+
+z-index:1000;
+}
+
+
+/* ===== LOGIN BOX ===== */
+
+.auth-box{
+
+width:340px;
+padding:35px;
+
+border-radius:20px;
+
+background:linear-gradient(
+145deg,
+rgba(0,40,30,0.9),
+rgba(0,15,10,0.95)
+);
+
+border:1px solid rgba(0,255,180,0.6);
+
+box-shadow:
+0 0 40px rgba(0,255,180,0.35),
+0 0 80px rgba(0,255,180,0.15),
+inset 0 0 20px rgba(0,255,180,0.1);
+
+text-align:center;
+
+animation:loginGlow 3s infinite alternate;
+
+}
+
+/* INPUT */
+
+.auth-input{
+
+width:100%;
+padding:14px;
+
+margin-top:15px;
+
+border-radius:10px;
+
+border:1px solid #00ffb3;
+
+background:#001b16;
+
+color:#00ffb3;
+
+font-weight:800;
+
+outline:none;
+
+}
+
+/* BUTTON */
+
+.auth-btn{
+
+width:100%;
+padding:14px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:10px;
+
+background:linear-gradient(90deg,#00ffb3,#009e72);
+
+font-weight:900;
+
+cursor:pointer;
+
+color:#002;
+
+}
+
+#authOverlay{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:200000;
+}
+
+.auth-box{
+width:300px;
+padding:25px;
+background:#001a12;
+border-radius:18px;
+border:1px solid rgba(0,255,179,.4);
+box-shadow:0 0 30px rgba(0,255,179,.4);
+text-align:center;
+}
+
+.auth-box h2{
+margin-bottom:15px;
+color:var(--vip);
+}
+
+.auth-input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid rgba(0,255,179,.4);
+background:#001f17;
+color:#00ffb3;
+font-weight:800;
+text-align:center;
+outline:none;
+}
+
+.auth-btn{
+width:100%;
+margin-top:15px;
+padding:12px;
+background:linear-gradient(90deg,#00ffb3,#009e72);
+border:none;
+border-radius:10px;
+font-weight:900;
+cursor:pointer;
+color:#002;
+}
+
+#gameHub{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:10000;
+background:transparent;
+}
+
+.hub-title{
+font-size:30px;
+font-weight:900;
+color:#00ffb3;
+text-shadow:0 0 20px rgba(0,255,179,.7);
+}
+
+.hub-subtitle{
+margin-top:10px;
+margin-bottom:30px;
+font-size:14px;
+color:#aaa;
+}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(3,110px);
+gap:20px;
+}
+
+.game-card{
+width:110px;
+height:110px;
+background:#001f17;
+border-radius:15px;
+border:1px solid rgba(0,255,179,.4);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.2s;
+}
+
+.game-card:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px rgba(0,255,179,.6);
+}
+
+.game-card .icon{
+font-size:30px;
+}
+
+.game-card .name{
+margin-top:5px;
+font-weight:900;
+color:#00ffb3;
+}
+
+.hub-footer{
+margin-top:40px;
+}
+
+#mainApp{
+position:fixed;
+inset:0;
+background:transparent;
+z-index:5000;
+}
+
+#betFrame{
+width:100%;
+height:100%;
+border:none;
+}
+
+#floatBox{
+position:fixed;
+top:80px;
+left:20px;
+z-index:9999;
+touch-action:none;
+}
+
+.tool{
+width:340px;
+padding:20px;
+background:var(--bgGlass);
+backdrop-filter:blur(18px);
+border-radius:20px;
+border:1px solid rgba(0,255,179,.5);
+
+box-shadow:
+0 0 25px rgba(0,255,179,.2),
+inset 0 0 20px rgba(0,255,179,.1);
+}
+
+.header{
+text-align:center;
+margin-bottom:10px;
+}
+
+.header h2{
+margin:0;
+font-size:24px;
+color:var(--vip);
+text-shadow:0 0 20px var(--vipGlow);
+font-weight:900;
+}
+
+#apiStatus{
+text-align:center;
+font-size:11px;
+color:#00ffb3;
+margin-bottom:15px;
+font-weight:800;
+}
+
+.input{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid rgba(0,255,179,.4);
+background:#001f17;
+color:#00ffb3;
+text-align:center;
+font-weight:900;
+outline:none;
+font-size:16px;
+}
+
+.input:focus{
+border-color:#00ffb3;
+box-shadow:0 0 15px rgba(0,255,179,.4);
+}
+
+.result{
+margin-top:15px;
+padding:15px;
+border-radius:14px;
+background:#001f17;
+border:1px solid rgba(0,255,179,.3);
+text-align:center;
+}
+
+.res-main{
+font-size:46px;
+font-weight:900;
+}
+
+.res-sub{
+font-size:14px;
+color:#00ffb3;
+}
+
+.loader{
+display:none;
+text-align:center;
+margin:15px 0;
+}
+
+.spin{
+width:40px;
+height:40px;
+border:4px solid rgba(0,255,179,.2);
+border-top:4px solid #00ffb3;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin:auto;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+#menuBtn{
+position:fixed;
+bottom:25px;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(135deg,#00ffb3,#008f66);
+border:2px solid #00ffb3;
+
+color:#002;
+font-size:26px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+cursor:pointer;
+
+box-shadow:0 0 20px rgba(0,255,179,.7);
+z-index:99999;
+}
+
+#menuBtn:active{
+transform:scale(.9);
+}
+
+#menuPanel{
+position:fixed;
+bottom:90px;
+right:20px;
+background:#001f17;
+border:1px solid rgba(0,255,179,.4);
+border-radius:14px;
+padding:10px;
+display:none;
+z-index:99999;
+min-width:180px;
+}
+
+.menu-item{
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+font-weight:800;
+color:#00ffb3;
+}
+
+.menu-item:hover{
+background:rgba(0,255,179,.2);
+color:#fff;
+}
+
+.modal-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:200000;
+}
+
+.modal-inner{
+width:320px;
+padding:25px;
+background:#001a12;
+border-radius:18px;
+border:1px solid rgba(0,255,179,.5);
+box-shadow:0 0 40px rgba(0,255,179,.4);
+}
+
+.modal-inner h3{
+text-align:center;
+color:#00ffb3;
+}
+
+.btn-action{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:linear-gradient(90deg,#00ffb3,#009e72);
+border:none;
+border-radius:10px;
+font-weight:900;
+cursor:pointer;
+color:#002;
+}
+
+.btn-close{
+background:#111;
+color:#fff;
+border:1px solid #444;
+}
+
+.history-list{
+list-style:none;
+padding:0;
+margin:0;
+}
+
+.history-item{
+display:flex;
+justify-content:space-between;
+padding:10px;
+border-bottom:1px solid rgba(0,255,179,.2);
+font-weight:800;
+}
+
+.admin-btn-exit{
+
+width:250px;
+padding:12px 16px;
+
+background:rgba(20,0,0,0.6);
+
+border:2px solid #ff3b3b;
+border-radius:12px;
+
+color:#ff3b3b;
+font-weight:900;
+font-size:14px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 15px rgba(255,0,0,.4),
+inset 0 0 10px rgba(255,0,0,.2);
+
+transition:all .25s ease;
+
+}
+
+/* hover */
+
+.admin-btn-exit:hover{
+
+background:#ff3b3b;
+color:#fff;
+
+box-shadow:
+0 0 25px rgba(255,0,0,.8),
+0 0 40px rgba(255,0,0,.5);
+
+transform:translateY(-2px);
+
+}
+
+/* click */
+
+.admin-btn-exit:active{
+
+transform:scale(.95);
+
+box-shadow:0 0 10px rgba(255,0,0,.6);
+
+}
+
+.game-icon{
+width:60px;
+height:60px;
+object-fit:contain;
+
+border-radius:14px;
+
+padding:6px;
+
+background:rgba(0,255,180,0.08);
+
+box-shadow:
+0 0 10px rgba(0,255,180,0.5),
+0 0 20px rgba(0,255,180,0.3),
+inset 0 0 8px rgba(0,255,180,0.4);
+
+animation:ledGlow 2s infinite alternate;
+
+}
+
+
+/* LED nhấp nháy */
+
+@keyframes ledGlow{
+
+0%{
+box-shadow:
+0 0 8px rgba(0,255,180,0.4),
+0 0 16px rgba(0,255,180,0.3),
+inset 0 0 6px rgba(0,255,180,0.3);
+}
+
+100%{
+box-shadow:
+0 0 18px rgba(0,255,180,0.9),
+0 0 35px rgba(0,255,180,0.7),
+inset 0 0 12px rgba(0,255,180,0.7);
+}
+
+}
+
+</style>
+<!-- NETWORK BACKGROUND -->
+<canvas id="networkCanvas"></canvas>
+<canvas id="keyNetwork"></canvas>
+<!-- ================= LOGIN ================= -->
+
+<div id="authOverlay">
+
+<div class="auth-box">
+
+<h2>MD5 • VIP AI BY XĐ</h2>
+
+<input
+type="text"
+id="activationKey"
+class="auth-input"
+placeholder="NHẬP KEY VIP..."
+autocomplete="off">
+
+<button class="auth-btn" onclick="verifyKey()">
+KÍCH HOẠT KEY
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= GAME HUB ================= -->
+
+<div id="gameHub" style="display:none;">
+
+<div class="hub-title">MD5 • BY XĐ</div>
+
+<div class="hub-subtitle">
+VUI LÒNG CHỌN CỔNG GAME
+</div>
+
+
+<div class="game-grid">
+
+<!-- LC79 -->
+<div class="game-card" onclick="selectGame('https://lc79.bet/')">
+
+<img
+src="https://i.postimg.cc/JnLWCgjm/3E497BE2-D59F-46D3-BCCF-FDC2E3A9929C.png"
+class="game-icon">
+
+<div class="name">LC79</div>
+
+</div>
+
+
+<!-- BETVIP -->
+<div class="game-card" onclick="selectGame('https://play.betvip.fit/')">
+
+<img
+src="https://i.postimg.cc/ZqqrCCjQ/A3EFE26C-7E67-4AFF-A21F-130E42D235EE.png"
+class="game-icon">
+
+<div class="name">BETVIP</div>
+
+</div>
+
+
+<!-- 68GB -->
+<div class="game-card" onclick="selectGame('https://68gbvn88.bar/')">
+
+<img
+src="https://i.postimg.cc/7LymXygB/92337C95-28EA-4D08-A11B-48F6EE362A4D.png"
+class="game-icon">
+
+<div class="name">68GB</div>
+
+</div>
+
+</div>
+
+
+<div class="hub-footer">
+
+<button class="admin-btn-exit" onclick="logoutKey()">
+🚪 ĐĂNG XUẤT TOOL
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= MAIN TOOL ================= -->
+
+<div id="mainApp" style="display:none;">
+
+<iframe id="betFrame"></iframe>
+
+
+<div id="floatBox">
+
+<div class="tool" id="tool">
+
+<div class="header">
+<h2> - AI MD5 XĐ</h2>
+</div>
+
+
+<div id="apiStatus">
+🔮 MAGIC MD5 CASINO KÍCH HOẠT
+</div>
+
+
+<input
+id="md5"
+class="input"
+placeholder="DÁN MÃ MD5 VÀO ĐÂY"
+autocomplete="off">
+
+
+<div class="loader" id="loader">
+<div class="spin"></div>
+</div>
+
+
+<div class="result">
+
+<div id="final" class="res-main">
+WAIT
+</div>
+
+<div id="info" class="res-sub">
+Nhập md5 để phân tích...
+</div>
+
+<div id="reco" class="reco"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button id="menuBtn">⋮</button>
+
+
+<div id="menuPanel">
+
+<div class="menu-item" onclick="toggleTool()">
+<span>👁️ Ẩn / Hiện Menu</span>
+<span id="eyeStatus">ON</span>
+</div>
+
+<div class="menu-item" onclick="togglePin()">
+<span>📌 Ghim Menu</span>
+<span id="pinStatus">ON</span>
+</div>
+
+<div class="menu-item" onclick="backToHub()">
+<span>🎮 Đổi Game</span>
+</div>
+
+<div class="menu-item" onclick="openHistory()">
+<span>📜 Lịch Sử</span>
+</div>
+
+<div class="menu-item" onclick="logoutKey()" style="color:#ff3b3b;">
+<span>🚪 Đăng Xuất</span>
+</div>
+
+<div style="display:flex;gap:5px;margin-top:5px;">
+
+<button
+class="btn-action"
+style="margin-top:0;font-size:20px;"
+onclick="resizeTool(1.1)">➕</button>
+
+<button
+class="btn-action"
+style="margin-top:0;font-size:20px;"
+onclick="resizeTool(0.9)">➖</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= HISTORY ================= -->
+
+<div id="historyBox" class="modal-overlay">
+
+<div class="modal-inner">
+
+<h3>📜 LỊCH SỬ DỰ ĐOÁN</h3>
+
+<ul id="historyList" class="history-list"></ul>
+
+<button
+class="btn-action btn-close"
+onclick="clearHistory()"
+style="color:#ff3b3b;border-color:#ff3b3b;">
+XÓA LỊCH SỬ
+</button>
+
+<button
+class="btn-action btn-close"
+onclick="closeModal('historyBox')">
+ĐÓNG
+</button>
+
+</div>
+
+</div>
+<script>
+//  DANH SÁCH KEY VIP
+const VIP_KEYS = {
+
+"adm":"vv",
+"vviet":"vv",
+
+"xd":"24h",
+"Tool_387dvxh_9":"72h",
+
+"Tool_7Gdnm_7":"7day",
+"Tool_7Gsbeki_99":"15day",
+"Tool_3689hdnk_9":"30day",
+
+"xd7":"vv"
+
+}
+
+function initApp(){
+
+let key = localStorage.getItem("vl_active_key")
+let expire = localStorage.getItem("vl_key_expire")
+
+if(!key){
+
+showLogin()
+return
+
+}
+
+if(expire=="vv"){
+
+openGameHub()
+return
+
+}
+
+if(Date.now() > expire){
+
+alert("⛔ KEY đã hết hạn")
+
+localStorage.removeItem("vl_active_key")
+localStorage.removeItem("vl_key_expire")
+
+showLogin()
+
+}else{
+
+openGameHub()
+
+}
+
+}
+
+function verifyKey(){
+
+let k = document.getElementById("activationKey").value.trim()
+
+if(VIP_KEYS[k]){
+
+let type = VIP_KEYS[k]
+
+let expire = 0
+
+if(type=="vv"){
+
+expire="vv"
+
+}
+
+if(type=="24h"){
+
+expire = Date.now() + 24*60*60*1000
+
+}
+
+if(type=="72h"){
+
+expire = Date.now() + 72*60*60*1000
+
+}
+
+if(type=="7day"){
+
+expire = Date.now() + 7*24*60*60*1000
+
+}
+
+if(type=="15day"){
+
+expire = Date.now() + 15*24*60*60*1000
+
+}
+
+if(type=="30day"){
+
+expire = Date.now() + 30*24*60*60*1000
+
+}
+
+localStorage.setItem("dv_active_key",k)
+localStorage.setItem("dv_key_expire",expire)
+
+alert("✅ Kích hoạt thành công!")
+
+openGameHub()
+
+}else{
+
+alert("❌ Key không hợp lệ!")
+
+}
+
+}
+
+function logoutKey(){
+
+localStorage.removeItem("dv_active_key")
+localStorage.removeItem("dv_key_expire")
+
+alert("🔒 Đã đăng xuất")
+
+location.reload()
+
+}
+
+function showLogin(){
+
+document.getElementById("authOverlay").style.display="flex"
+document.getElementById("gameHub").style.display="none"
+document.getElementById("mainApp").style.display="none"
+
+}
+// GAME HUB
+function openGameHub(){
+
+document.getElementById("authOverlay").style.display="none"
+document.getElementById("gameHub").style.display="flex"
+document.getElementById("mainApp").style.display="none"
+
+}
+
+
+// CHỌN GAME
+function selectGame(url){
+
+document.getElementById("gameHub").style.display="none"
+document.getElementById("mainApp").style.display="block"
+
+document.getElementById("betFrame").src=url
+
+}
+//  QUAY LẠI HUB
+function backToHub(){
+
+document.getElementById("mainApp").style.display="none"
+openGameHub()
+
+}
+//   ĐĂNG XUẤT
+function logoutKey(){
+
+localStorage.removeItem("vl_active_key")
+
+location.reload()
+
+}
+//  START
+initApp()
+        let liveBridgeData = [];
+        async function syncAPI() {
+            document.getElementById('apiStatus').innerText = "🤖 AI MD5 • XĐ";
+            document.getElementById('apiStatus').style.color = "#00ffcc";
+        }
+
+        syncAPI();
+
+        let extWeight = {
+            dice: parseFloat(localStorage.getItem("w_dice_v2")) || 8.68,   
+            nibble: parseFloat(localStorage.getItem("w_nibble_v2")) || 9.99, 
+            bit: parseFloat(localStorage.getItem("w_bit_v2")) || 7.77,       
+            chaos: parseFloat(localStorage.getItem("w_chaos_v2")) || 8.88    
+        };
+
+        class MD5NeuralEngine {
+            constructor() {
+                this.history = JSON.parse(localStorage.getItem('long_history')) || [];
+                this.memory = JSON.parse(localStorage.getItem('long_memory')) || {};
+                
+                this.weights = { 
+                    basic: 2.2, entropy: 3.8, deep: 4.5, neural: 5.5, advanced: 6.8, 
+                    hexScore: 7.9, vipPrime: 8.88, goldenRatio: 9.99, quantum: 11.11,
+                    multiDimensional: 15.55, apiBridgeCatch: 18.88, pythonProCore: 12.68, apiV3Deep: 25.55,
+                    super1DMulti: 33.33,
+                    vietdeptrai: 65.55
+                };
+
+                this.aiConfig = {
+                    'lc79': { seed: 0x1A2B, weight: 1.45, shift: 5 },
+                    'betvip': { seed: 0xF3E1, weight: 2.12, shift: 3 },
+                    'hitclub': { seed: 0x8C9D, weight: 1.88, shift: 7 },
+                    '68gb': { seed: 0x7A4F, weight: 1.95, shift: 4 },
+                    'default': { seed: 0x9999, weight: 1.5, shift: 2 }
+                };
+            }
+
+            hToB(h) {
+                const b = [];
+                for (let i = 0; i < 32; i += 2) b.push(parseInt(h.slice(i, i + 2), 16));
+                return b;
+            }
+            _algo_dangvietmd5(hash) {
+                let bytes = this.hToB(hash);
+                let baseScore = 0;
+                let momentum = 0;
+                let variance = 0;
+
+                for(let i = 0; i < hash.length; i++) {
+                    let val = parseInt(hash[i], 16);
+                    baseScore += (val % 2 === 0 ? 1 : -1) * (i + 1);
+                }
+                for(let i = 1; i < hash.length; i++) {
+                    momentum += parseInt(hash[i], 16) - parseInt(hash[i-1], 16);
+                }
+                let mean = bytes.reduce((a, b) => a + b, 0) / bytes.length;
+                for(let i = 0; i < bytes.length; i++) {
+                    variance += Math.pow(bytes[i] - mean, 2);
+                }
+                
+                let rawCombine = (baseScore * 1.5) + (momentum * 0.8) + (Math.sqrt(variance) * 2.2);
+                let finalScore = rawCombine % 100;
+                return (finalScore - 50) / 50;
+            }
+
+            _algo_MultiAnalysis(hash) {
+                let bytes = this.hToB(hash);
+                
+                let momentum = 0;
+                let variance = 0;
+                let mean = bytes.reduce((a, b) => a + b, 0) / bytes.length;
+                for(let i = 1; i < bytes.length; i++) {
+                    momentum += (bytes[i] - bytes[i-1]); 
+                    variance += Math.pow(bytes[i] - mean, 2); 
+                }
+                variance = variance / bytes.length;
+
+                let hex3Score = 0;
+                for(let i = 0; i < hash.length - 2; i += 3) {
+                    let blockVal = parseInt(hash.substring(i, i+3), 16);
+                    hex3Score += blockVal % 2 === 0 ? 1 : -1;
+                }
+
+                let entropy4Score = 0;
+                for(let i = 0; i < hash.length - 3; i += 4) {
+                    let chunk = hash.substring(i, i+4);
+                    let counts = {};
+                    for(let char of chunk) counts[char] = (counts[char] || 0) + 1;
+                    
+                    let localEnt = 0;
+                    for(let key in counts) {
+                        let p = counts[key] / 4;
+                        localEnt -= p * Math.log2(p);
+                    }
+                    entropy4Score += localEnt;
+                }
+
+                let bit5Score = 0;
+                bytes.forEach((b, index) => {
+                    let bit5 = (b >> 4) & 1; 
+                    bit5Score += (bit5 === 1 ? 1 : -1) * (index % 3 + 1);
+                });
+
+                let baseSum = (momentum * 0.5) + (Math.sqrt(variance) * 0.8) + (hex3Score * 2.5) + (entropy4Score * 3.2) + (bit5Score * 1.5);
+                
+                let multiScore = baseSum % 100;
+                return (multiScore - 50) / 50; 
+            }
+
+            _algo_ByteMean(b) { return b.reduce((a, c) => a + c, 0) / 16 > 127.5 ? 'T' : 'X'; }
+            _algo_Entropy(b) {
+                const c = {}; b.forEach(x => c[x] = (c[x] || 0) + 1);
+                const h = -Object.values(c).reduce((a, v) => { let p = v / 16; return a + p * Math.log2(p); }, 0);
+                return h > 3.5 ? 'T' : 'X';
+            }
+
+            _logicDeepMemory() {
+                if (this.history.length < 10) return 0;
+                const seq = this.history.slice(-10).join("");
+                const m = this.memory[seq];
+                if (m && (m[0] + m[1]) >= 3) {
+                    const ratio = m[1] / (m[0] + m[1]);
+                    return (ratio > 0.7) ? 1 : (ratio < 0.3 ? -1 : 0);
+                }
+                return 0;
+            }
+
+            _aiNeuralFilter(bytes) {
+                const bits = bytes.map(b => b.toString(2).padStart(8, '0')).join('');
+                const clusters = bits.match(/(111|000)/g) || [];
+                const neuralScore = clusters.length / bits.length;
+                return { vote: neuralScore > 0.15 ? 'T' : 'X', score: neuralScore };
+            }
+
+            _algo_Advanced(hash, gameUrl) {
+                let gameKey = 'default';
+                if (gameUrl.includes('lc79')) gameKey = 'lc79';
+                else if (gameUrl.includes('betvip')) gameKey = 'betvip';
+                else if (gameUrl.includes('hitclub')) gameKey = 'hitclub';
+                else if (gameUrl.includes('68gb')) gameKey = '68gb';
+
+                const cfg = this.aiConfig[gameKey];
+                let rawSum = 0; let bitwiseXor = cfg.seed;
+                
+                for(let i=0; i < hash.length; i++) {
+                    let code = parseInt(hash[i], 16);
+                    rawSum += code * (i + 1); bitwiseXor ^= (code << (i % 4));
+                }
+
+                let pairs = [];
+                for(let i=0; i<32; i+=2) { pairs.push(parseInt(hash.substr(i, 2), 16)); }
+                let pairSum = pair
